@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Min första Tailwind-sida</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      }
+    </script>
+</head>
+
+<body class="bg-white dark:bg-gray-900 transition-colors duration-500 p-10">
+
+    <div class="flex justify-center mb-10">
+        <button id="theme-toggle" class="bg-gray-800 dark:bg-yellow-400 text-white dark:text-gray-900 px-6 py-2 rounded-full font-medium transition transform hover:scale-105 active:scale-95">
+            Byt Tema 🌙
+        </button>
+    </div>
+
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-10 text-gray-800 dark:text-white">Vårt Design-team</h2>
+        
+       <div id="team-container" class="flex flex-wrap justify-center gap-12">
+    </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('theme-toggle');
+        btn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                btn.innerText = "Byt till Ljust ☀️";
+            } else {
+                btn.innerText = "Byt till Mörkt 🌙";
+            }
+            <div class="max-w-md mx-auto mb-10">
+    <input 
+        type="text" 
+        id="search-input" 
+        placeholder="Sök efter en kollega..." 
+        class="w-full p-3 rounded-lg border border-gray-300 dark:bg-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+    >
+</div>
+        });
+        const teamMembers = [
+    { name: "Anna Andersson", role: "Lead UX", icon: "🎨", color: "blue" },
+    { name: "Erik Ek", role: "Frontend Dev", icon: "💻", color: "indigo" },
+    { name: "Sara Skog", role: "Product Manager", icon: "🚀", color: "green" },
+    { name: "Ditt Namn", role: "Frontend Student", icon: "⭐", color: "purple" },
+     { name: "Nathalie", role: "UX Student", icon: "⭐", color: "p" }
+];
+const container = document.getElementById('team-container');
+teamMembers.forEach(member => {
+    // Här inne skriver vi vad som ska hända för VARJE medlem
+    container.innerHTML += `
+        <div class="bg-white dark:bg-gray-800 w-72 p-6 rounded-xl shadow-md border-t-4 border-${member.color}-500 text-center">
+            <div class="text-3xl mb-4">${member.icon}</div>
+            <h3 class="font-bold dark:text-white">${member.name}</h3>
+            <p class="text-${member.color}-600 text-sm font-medium">${member.role}</p>
+        </div>
+    `;
+});
+
+    </script>
+</body>
+</html>
